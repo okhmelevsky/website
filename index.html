@@ -1,24 +1,100 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Привет, Мир</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books — мій сайт про книги</title>
+  <meta name="description" content="Простий сайт про улюблені книги: добірка, опис і як читати із задоволенням.">
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      background: #000;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
-    h1 { margin: 0; font-size: clamp(2rem, 8vw, 6rem); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #222; background: #fffaf2; line-height: 1.6; }
+    header { background: #2f3e46; color: #fff; padding: 20px 16px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .logo span { color: #e0a100; }
+    nav ul { list-style: none; display: flex; gap: 18px; }
+    nav a { color: #fff; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero { text-align: center; padding: 64px 16px; background: #52796f; color: #fff; }
+    .hero h1 { font-size: 40px; margin-bottom: 14px; }
+    .hero p { max-width: 620px; margin: 0 auto 24px; font-size: 18px; }
+    .btn { display: inline-block; background: #e0a100; color: #222; font-weight: bold; padding: 12px 24px; border-radius: 6px; text-decoration: none; }
+    .btn:hover { background: #ffc81a; }
+    section { padding: 48px 0; }
+    h2 { text-align: center; margin-bottom: 28px; font-size: 30px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 1px solid #e5ddcb; border-radius: 10px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .card .emoji { font-size: 36px; }
+    .card h3 { margin: 10px 0 6px; }
+    .card .author { color: #52796f; font-weight: bold; margin-bottom: 8px; }
+    .about p { max-width: 720px; margin: 0 auto 14px; text-align: center; }
+    footer { background: #2f3e46; color: #fff; text-align: center; padding: 22px 16px; }
   </style>
 </head>
 <body>
-  <h1>Привет, Мир</h1>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="logo">📚 Books<span>.</span></div>
+        <ul>
+          <li><a href="#books">Книги</a></li>
+          <li><a href="#about">Про сайт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Книги, які варто прочитати</h1>
+    <p>Невелика добірка улюблених книжок: пригоди, фантастика та історії, що надихають.</p>
+    <a class="btn" href="#books">Дивитися добірку</a>
+  </div>
+
+  <main>
+    <section id="books">
+      <div class="wrap">
+        <h2>Моя добірка</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="emoji">🧙</div>
+            <h3>Гаррі Поттер і філософський камінь</h3>
+            <p class="author">Дж. К. Роулінг</p>
+            <p>Хлопчик дізнається, що він чарівник, і потрапляє до школи Гоґвортс, де починаються його пригоди.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">🐉</div>
+            <h3>Гобіт, або Туди і звідти</h3>
+            <p class="author">Дж. Р. Р. Толкін</p>
+            <p>Більбо Торбин опиняється в центрі великої подорожі гномів до самотньої гори.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">🌊</div>
+            <h3>Старий і море</h3>
+            <p class="author">Ернест Гемінґвей</p>
+            <p>Коротка, але сильна повість про рибалку, наполегливість і боротьбу з морем.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">🚀</div>
+            <h3>1984</h3>
+            <p class="author">Джордж Орвелл</p>
+            <p>Відомий роман-антиутопія про суспільство, де все контролюється державою.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <h2>Про цей сайт</h2>
+        <p>Це простий односторінковий сайт, створений для практичної роботи з GitHub Pages.</p>
+        <p>Файл сторінки — <b>index.html</b>. Його можна завантажити в репозиторій через веб-інтерфейс GitHub і опублікувати у ввімкненому розділі Pages.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Books. Зроблено як навчальний проєкт для GitHub Pages.</p>
+  </footer>
 </body>
 </html>

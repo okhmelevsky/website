@@ -107,13 +107,6 @@ body {
 }
 .empty-message { color: var(--muted); padding: 18px 0; }
 
-/* About */
-.about p { max-width: 760px; margin-bottom: 12px; }
-.about code { background: #ece7db; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
-
-/* Footer */
-.site-footer { background: var(--header-bg); color: #b0bec5; margin-top: 56px; padding: 20px 0; text-align: center; font-size: 14px; }
-
 /* Modal */
 .modal-overlay {
   position: fixed; inset: 0; background: rgba(20, 24, 28, .65);

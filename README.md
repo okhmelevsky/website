@@ -1,6 +1,6 @@
 ﻿# website
 
-Сайт Books — простий односторінковий сайт про книги для GitHub Pages.
-Головний файл — index.html.
+Сайт Books — каталог книг із пошуком і списком для читання (GitHub Pages).
 
+Файли: index.html, style.css, script.js.
 Адреса сайту: https://okhmelevsky.github.io/website/

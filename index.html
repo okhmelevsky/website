@@ -3,98 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Books — мій сайт про книги</title>
-  <meta name="description" content="Простий сайт про улюблені книги: добірка, опис і як читати із задоволенням.">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, Helvetica, sans-serif; color: #222; background: #fffaf2; line-height: 1.6; }
-    header { background: #2f3e46; color: #fff; padding: 20px 16px; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .logo { font-size: 24px; font-weight: bold; }
-    .logo span { color: #e0a100; }
-    nav ul { list-style: none; display: flex; gap: 18px; }
-    nav a { color: #fff; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .hero { text-align: center; padding: 64px 16px; background: #52796f; color: #fff; }
-    .hero h1 { font-size: 40px; margin-bottom: 14px; }
-    .hero p { max-width: 620px; margin: 0 auto 24px; font-size: 18px; }
-    .btn { display: inline-block; background: #e0a100; color: #222; font-weight: bold; padding: 12px 24px; border-radius: 6px; text-decoration: none; }
-    .btn:hover { background: #ffc81a; }
-    section { padding: 48px 0; }
-    h2 { text-align: center; margin-bottom: 28px; font-size: 30px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-    .card { background: #fff; border: 1px solid #e5ddcb; border-radius: 10px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-    .card .emoji { font-size: 36px; }
-    .card h3 { margin: 10px 0 6px; }
-    .card .author { color: #52796f; font-weight: bold; margin-bottom: 8px; }
-    .about p { max-width: 720px; margin: 0 auto 14px; text-align: center; }
-    footer { background: #2f3e46; color: #fff; text-align: center; padding: 22px 16px; }
-  </style>
+  <title>Books — каталог книг</title>
+  <meta name="description" content="Навчальний сайт-каталог книг із пошуком, фільтром за жанром і власним списком для читання.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <nav>
-        <div class="logo">📚 Books<span>.</span></div>
-        <ul>
-          <li><a href="#books">Книги</a></li>
-          <li><a href="#about">Про сайт</a></li>
-        </ul>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">Books<span>.</span></a>
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">Про сайт</a>
+        <a href="#wishlist">Мій список <span class="badge" id="wishlistCounter">0</span></a>
       </nav>
     </div>
   </header>
 
-  <div class="hero">
-    <h1>Книги, які варто прочитати</h1>
-    <p>Невелика добірка улюблених книжок: пригоди, фантастика та історії, що надихають.</p>
-    <a class="btn" href="#books">Дивитися добірку</a>
-  </div>
+  <section class="hero">
+    <div class="container">
+      <h1>Каталог книг</h1>
+      <p>Шукай книги за назвою або автором, фільтруй за жанром і збирай власний список для читання.</p>
+      <div class="hero-search">
+        <label class="visually-hidden" for="searchInput">Пошук книги</label>
+        <input type="search" id="searchInput" placeholder="Назва або автор…" autocomplete="off">
+      </div>
+    </div>
+  </section>
 
-  <main>
-    <section id="books">
-      <div class="wrap">
-        <h2>Моя добірка</h2>
-        <div class="grid">
-          <article class="card">
-            <div class="emoji">🧙</div>
-            <h3>Гаррі Поттер і філософський камінь</h3>
-            <p class="author">Дж. К. Роулінг</p>
-            <p>Хлопчик дізнається, що він чарівник, і потрапляє до школи Гоґвортс, де починаються його пригоди.</p>
-          </article>
-          <article class="card">
-            <div class="emoji">🐉</div>
-            <h3>Гобіт, або Туди і звідти</h3>
-            <p class="author">Дж. Р. Р. Толкін</p>
-            <p>Більбо Торбин опиняється в центрі великої подорожі гномів до самотньої гори.</p>
-          </article>
-          <article class="card">
-            <div class="emoji">🌊</div>
-            <h3>Старий і море</h3>
-            <p class="author">Ернест Гемінґвей</p>
-            <p>Коротка, але сильна повість про рибалку, наполегливість і боротьбу з морем.</p>
-          </article>
-          <article class="card">
-            <div class="emoji">🚀</div>
-            <h3>1984</h3>
-            <p class="author">Джордж Орвелл</p>
-            <p>Відомий роман-антиутопія про суспільство, де все контролюється державою.</p>
-          </article>
+  <main class="container">
+    <section id="catalog" class="section">
+      <div class="section-head">
+        <h2>Книги</h2>
+        <div class="controls">
+          <label for="genreSelect">Жанр:</label>
+          <select id="genreSelect">
+            <option value="all">Усі жанри</option>
+            <option value="Фантастика">Фантастика</option>
+            <option value="Класика">Класика</option>
+            <option value="Пригоди">Пригоди</option>
+            <option value="Антиутопія">Антиутопія</option>
+          </select>
         </div>
       </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="books-grid" id="booksGrid"></div>
+      <p class="empty-message hidden" id="emptyMessage">Нічого не знайдено. Спробуй іншу назву або жанр.</p>
     </section>
 
-    <section id="about" class="about">
-      <div class="wrap">
-        <h2>Про цей сайт</h2>
-        <p>Це простий односторінковий сайт, створений для практичної роботи з GitHub Pages.</p>
-        <p>Файл сторінки — <b>index.html</b>. Його можна завантажити в репозиторій через веб-інтерфейс GitHub і опублікувати у ввімкненому розділі Pages.</p>
-      </div>
+    <section id="wishlist" class="section">
+      <h2>Мій список для читання</h2>
+      <ul class="wishlist-list" id="wishlistList"></ul>
+      <p class="empty-message" id="wishlistEmpty">Список порожній. Натисни «У список» на картці книги.</p>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>Про сайт</h2>
+      <p>Цей сайт створено як навчальний проєкт із теми публікації сайтів на GitHub Pages. Сторінка складається з трьох файлів: розмітки <code>index.html</code>, стилів <code>style.css</code> і логіки <code>script.js</code>.</p>
+      <p>Каталог працює без сервера: дані книжок зберігаються у JavaScript, а список для читання — у localStorage браузера.</p>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Books. Зроблено як навчальний проєкт для GitHub Pages.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Books — навчальний проєкт для GitHub Pages.</p>
+    </div>
   </footer>
+
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрити">&times;</button>
+      <div class="modal-cover" id="modalCover"></div>
+      <div class="modal-body">
+        <h3 id="modalTitle"></h3>
+        <p class="modal-author" id="modalAuthor"></p>
+        <p id="modalDescription"></p>
+        <dl class="modal-meta" id="modalMeta"></dl>
+        <button class="btn btn-primary" id="modalAddBtn">У список</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
